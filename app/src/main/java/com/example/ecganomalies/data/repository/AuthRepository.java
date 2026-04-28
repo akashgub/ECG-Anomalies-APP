@@ -1,6 +1,6 @@
 package com.example.ecganomalies.data.repository;
 
-// AuthRepository.java
+/// AuthRepository.java
 
 import android.content.Context;
 import androidx.annotation.NonNull;
@@ -11,8 +11,8 @@ import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.ecgaianalyzer.data.local.AppDatabase;
-import com.ecgaianalyzer.data.local.entity.UserEntity;
+import com.example.ecganomalies.data.local.AppDatabase;
+import com.example.ecganomalies.data.local.entity.UserEntity;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -69,3 +69,38 @@ public class AuthRepository {
         Map<String, Object> userMap = new HashMap<>();
         userMap.put("uid", uid);
         userMap.put("fullName", fullName);
+        userMap.put("email", email);
+        userMap.put("createdAt", System.currentTimeMillis());
+
+        firestore.collection("users")
+                .document(uid)
+                .set(userMap);
+    }
+
+    private void saveUserToLocal(String uid, String fullName, String email) {
+        UserEntity userEntity = new UserEntity(uid, fullName, email);
+        new Thread(() -> appDatabase.userDao().insertUser(userEntity)).start();
+    }
+
+    private void updateLocalUser(String uid) {
+        new Thread(() -> {
+            UserEntity user = appDatabase.userDao().getUserByUid(uid).getValue();
+            if (user != null) {
+                user.setLastLoginAt(new java.util.Date());
+                appDatabase.userDao().updateUser(user);
+            }
+        }).start();
+    }
+
+    public FirebaseUser getCurrentUser() {
+        return firebaseAuth.getCurrentUser();
+    }
+
+    public LiveData<UserEntity> getUserData(String uid) {
+        return appDatabase.userDao().getUserByUid(uid);
+    }
+
+    public void logout() {
+        firebaseAuth.signOut();
+    }
+}

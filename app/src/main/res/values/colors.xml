@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="primary_blue">#1565C0</color>
+    <color name="primary_teal">#00897B</color>
+    <color name="teal_500">#009688</color>
+    <color name="dark_teal">#004D40</color>
+    <color name="white">#FFFFFF</color>
+    <color name="white_transparent">#B3FFFFFF</color>
+    <color name="glass_background">#33FFFFFF</color>
+    <color name="glass_card">#1AFFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="error_red">#D32F2F</color>
+    <color name="success_green">#388E3C</color>
+    <color name="warning_orange">#F57C00</color>
+    <color name="ecg_line">#FF5252</color>
+    <color name="ecg_grid">#E0E0E0</color>
 </resources>

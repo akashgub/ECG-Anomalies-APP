@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/ecgAnalysisFragment">
+
+    <fragment
+        android:id="@+id/ecgAnalysisFragment"
+        android:name="com.example.ecganomalies.ui.main.ecg.ECGAnalysisFragment"
+        android:label="ECG Analysis"
+        tools:layout="@layout/fragment_ecg_analysis" />
+
+    <fragment
+        android:id="@+id/chatBotFragment"
+        android:name="com.example.ecganomalies.ui.main.chatbot.ChatBotFragment"
+        android:label="AI Chatbot"
+        tools:layout="@layout/fragment_chatbot" />
+
+    <fragment
+        android:id="@+id/medicalFinderFragment"
+        android:name="com.example.ecganomalies.ui.main.medical.MedicalFinderFragment"
+        android:label="Find Doctors"
+        tools:layout="@layout/fragment_medical_finder" />
+
+    <fragment
+        android:id="@+id/educationFragment"
+        android:name="com.example.ecganomalies.ui.main.education.EducationFragment"
+        android:label="Learn ECG"
+        tools:layout="@layout/fragment_education" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.ecganomalies.ui.main.profile.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
+</navigation>
