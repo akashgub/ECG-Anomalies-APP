@@ -1,10 +1,9 @@
-// LoginActivity.java with Glide removed since we're using vector drawable
 package com.example.ecganomalies.ui.auth;
+
+import static androidx.core.content.ContextCompat.startActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.method.HideReturnsTransformationMethod;
-import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,7 +16,6 @@ public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
     private AuthViewModel authViewModel;
-    private boolean isPasswordVisible = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,25 +30,22 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void setupUI() {
-        // Login button
-        binding.btnLogin.setOnClickListener(v -> {
-            String email = binding.etEmail.getText().toString().trim();
-            String password = binding.etPassword.getText().toString().trim();
-            authViewModel.loginUser(email, password);
+        binding.btnLogin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String email = binding.etEmail.getText().toString().trim();
+                String password = binding.etPassword.getText().toString().trim();
+                authViewModel.loginUser(email, password);
+            }
         });
 
-        // Register navigation
-        binding.tvRegisterLink.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
-            startActivity(intent);
+        binding.tvRegisterLink.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
+                startActivity(intent);
+            }
         });
-
-        // Forgot password
-        binding.tvForgotPassword.setOnClickListener(v -> {
-            Toast.makeText(this, "Password reset feature coming soon", Toast.LENGTH_SHORT).show();
-        });
-
-        // Password visibility is handled by TextInputLayout's passwordToggleEnabled
     }
 
     private void observeViewModel() {

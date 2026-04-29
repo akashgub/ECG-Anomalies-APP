@@ -1,10 +1,9 @@
-// ECGApplication.java
 package com.example.ecganomalies;
 
 import android.app.Application;
 import com.google.firebase.FirebaseApp;
-import com.ecgaianalyzer.data.local.AppDatabase;
-import com.ecgaianalyzer.util.NetworkUtils;
+import com.example.ecganomalies.data.local.AppDatabase;
+import com.example.ecganomalies.util.NetworkUtils;
 
 public class ECGApplication extends Application {
 
@@ -15,14 +14,8 @@ public class ECGApplication extends Application {
     public void onCreate() {
         super.onCreate();
         instance = this;
-
-        // Initialize Firebase
         FirebaseApp.initializeApp(this);
-
-        // Initialize Room Database
         appDatabase = AppDatabase.getInstance(this);
-
-        // Initialize Network monitoring
         NetworkUtils.init(this);
     }
 

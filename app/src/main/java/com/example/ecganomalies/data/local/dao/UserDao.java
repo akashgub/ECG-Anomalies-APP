@@ -7,7 +7,7 @@ import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
-import com.ecgaianalyzer.data.local.entity.UserEntity;
+import com.example.ecganomalies.data.local.entity.UserEntity;
 
 @Dao
 public interface UserDao {

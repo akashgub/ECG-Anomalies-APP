@@ -1,7 +1,6 @@
 package com.example.ecganomalies.data.local.entity;
 
-// UserEntity.java
-
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 import java.util.Date;
@@ -10,7 +9,9 @@ import java.util.Date;
 public class UserEntity {
 
     @PrimaryKey
+    @NonNull
     private String uid;
+
     private String fullName;
     private String email;
     private String phoneNumber;
@@ -18,10 +19,9 @@ public class UserEntity {
     private Date createdAt;
     private Date lastLoginAt;
 
-    // Constructors
     public UserEntity() {}
 
-    public UserEntity(String uid, String fullName, String email) {
+    public UserEntity(@NonNull String uid, String fullName, String email) {
         this.uid = uid;
         this.fullName = fullName;
         this.email = email;
@@ -29,9 +29,14 @@ public class UserEntity {
         this.lastLoginAt = new Date();
     }
 
-    // Getters and Setters
-    public String getUid() { return uid; }
-    public void setUid(String uid) { this.uid = uid; }
+    @NonNull
+    public String getUid() {
+        return uid;
+    }
+
+    public void setUid(@NonNull String uid) {
+        this.uid = uid;
+    }
 
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }

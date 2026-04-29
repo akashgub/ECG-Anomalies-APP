@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="4dp"
+    android:layout_marginStart="40dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/glass_background"
+        app:cardCornerRadius="12dp"
+        app:strokeColor="@color/white_transparent"
+        app:strokeWidth="0.5dp">
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/typingAnimation"
+            android:layout_width="60dp"
+            android:layout_height="40dp"
+            app:lottie_autoPlay="true"
+            app:lottie_fileName="typing.json"
+            app:lottie_loop="true" />
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

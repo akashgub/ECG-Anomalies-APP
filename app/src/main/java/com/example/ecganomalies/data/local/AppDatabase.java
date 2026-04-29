@@ -1,4 +1,3 @@
-// AppDatabase.java
 package com.example.ecganomalies.data.local;
 
 import android.content.Context;
@@ -6,10 +5,11 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
-import com.ecgaianalyzer.data.local.dao.UserDao;
-import com.ecgaianalyzer.data.local.dao.ECGAnalysisDao;
-import com.ecgaianalyzer.data.local.entity.UserEntity;
-import com.ecgaianalyzer.data.local.entity.ECGAnalysisEntity;
+import com.example.ecganomalies.data.local.dao.UserDao;
+import com.example.ecganomalies.data.local.dao.ECGAnalysisDao;
+import com.example.ecganomalies.data.local.entity.UserEntity;
+import com.example.ecganomalies.data.local.entity.ECGAnalysisEntity;
+import com.example.ecganomalies.data.local.Converters;
 
 @Database(
         entities = {
@@ -32,12 +32,10 @@ public abstract class AppDatabase extends RoomDatabase {
             synchronized (AppDatabase.class) {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(
-                                    context.getApplicationContext(),
-                                    AppDatabase.class,
-                                    "ecg_analyzer_db"
-                            )
-                            .fallbackToDestructiveMigration()
-                            .build();
+                            context.getApplicationContext(),
+                            AppDatabase.class,
+                            "ecg_analyzer_db"
+                    ).fallbackToDestructiveMigration().build();
                 }
             }
         }

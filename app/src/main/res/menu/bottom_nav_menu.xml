@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/ecgAnalysisFragment"
+        android:icon="@drawable/ic_ecg_heart"
+        android:title="Analysis" />
+    <item
+        android:id="@+id/chatBotFragment"
+        android:icon="@drawable/ic_bot"
+        android:title="Chatbot" />
+    <item
+        android:id="@+id/medicalFinderFragment"
+        android:icon="@drawable/ic_local_hospital"
+        android:title="Doctors" />
+    <item
+        android:id="@+id/educationFragment"
+        android:icon="@drawable/ic_info"
+        android:title="Learn" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_user_placeholder"
+        android:title="Profile" />
+</menu>

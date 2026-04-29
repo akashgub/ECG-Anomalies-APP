@@ -7,8 +7,8 @@ import android.app.Application;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
-import com.ecgaianalyzer.data.local.entity.UserEntity;
-import com.ecgaianalyzer.data.repository.AuthRepository;
+import com.example.ecganomalies.data.local.entity.UserEntity;
+import com.example.ecganomalies.data.repository.AuthRepository;
 
 public class ProfileViewModel extends AndroidViewModel {
 
