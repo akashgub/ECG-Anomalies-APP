@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.ECGAI" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Theme.ECGAnomalies" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/primary_teal</item>
         <item name="colorPrimaryVariant">@color/dark_teal</item>
         <item name="colorOnPrimary">@color/white</item>

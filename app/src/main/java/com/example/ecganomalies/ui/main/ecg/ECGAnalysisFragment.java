@@ -28,6 +28,7 @@ public class ECGAnalysisFragment extends Fragment {
     private FragmentEcgAnalysisBinding binding;
     private ECGAnalysisViewModel viewModel;
     private Uri selectedImageUri = null;
+    private AnalysisHistoryAdapter historyAdapter;
 
     private final ActivityResultLauncher<Intent> cameraLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -65,7 +66,9 @@ public class ECGAnalysisFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(ECGAnalysisViewModel.class);
 
         setupClickListeners();
+        setupHistoryRecyclerView();
         observeResults();
+        observeHistory();
     }
 
     private void setupClickListeners() {
@@ -89,22 +92,28 @@ public class ECGAnalysisFragment extends Fragment {
                 Toast.makeText(requireContext(), "No internet connection", Toast.LENGTH_SHORT).show();
                 return;
             }
+            if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+                Toast.makeText(requireContext(), "User not logged in", Toast.LENGTH_SHORT).show();
+                return;
+            }
             String userUid = FirebaseAuth.getInstance().getCurrentUser().getUid();
             viewModel.analyzeECG(selectedImageUri, userUid);
         });
 
-        binding.btnFindDoctors.setOnClickListener(v -> {
-            // Navigate to medical finder
-            // Using NavController if using Navigation component; for simplicity we can switch tab programmatically
-            // This is a placeholder; implement your own navigation logic
-            Toast.makeText(requireContext(), "Navigating to Find Doctors...", Toast.LENGTH_SHORT).show();
-        });
+        binding.btnFindDoctors.setVisibility(View.GONE);
 
         binding.btnRetry.setOnClickListener(v -> {
             binding.cardResult.setVisibility(View.GONE);
             binding.ivEcgPreview.setImageResource(R.drawable.ic_add_photo);
             selectedImageUri = null;
+            viewModel.resetState();
         });
+    }
+
+    private void setupHistoryRecyclerView() {
+        historyAdapter = new AnalysisHistoryAdapter();
+        binding.rvHistory.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.rvHistory.setAdapter(historyAdapter);
     }
 
     private void observeResults() {
@@ -118,7 +127,12 @@ public class ECGAnalysisFragment extends Fragment {
 
         viewModel.getAnalysisResult().observe(getViewLifecycleOwner(), result -> {
             if (result != null && result.isSuccessful()) {
-                displayResult(result);
+                ResultDialogFragment dialog = ResultDialogFragment.newInstance(result);
+                dialog.show(getParentFragmentManager(), "ResultDialog");
+                // Refresh history after a new analysis
+                if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+                    viewModel.refreshHistory(FirebaseAuth.getInstance().getCurrentUser().getUid());
+                }
             }
         });
 
@@ -129,38 +143,13 @@ public class ECGAnalysisFragment extends Fragment {
         });
     }
 
-    private void displayResult(ECGAnalysisResult result) {
-        binding.cardResult.setVisibility(View.VISIBLE);
-
-        // Set category and color
-        String prediction = result.getPrediction();
-        binding.tvResultCategory.setText(prediction);
-
-        int iconRes;
-        switch (prediction.toLowerCase()) {
-            case "normal":
-                iconRes = R.drawable.ic_check_circle;
-                break;
-            case "arrhythmia":
-                iconRes = R.drawable.ic_warning;
-                break;
-            case "ischemia":
-                iconRes = R.drawable.ic_alert;
-                break;
-            default:
-                iconRes = R.drawable.ic_info;
+    private void observeHistory() {
+        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+            String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+            viewModel.getAnalysisHistory(uid).observe(getViewLifecycleOwner(), entities -> {
+                historyAdapter.setItems(entities);
+            });
         }
-        binding.ivResultIcon.setImageResource(iconRes);
-
-        // Confidence
-        binding.tvConfidence.setText(String.format("Confidence: %.1f%%", result.getConfidenceScore() * 100));
-
-        // Detailed
-        binding.tvDetailedAnalysis.setText(result.getDetailedAnalysis() != null ?
-                result.getDetailedAnalysis() : "No additional details available.");
-
-        // Show/hide Find Doctors
-        binding.btnFindDoctors.setVisibility(result.isAnomalyDetected() ? View.VISIBLE : View.GONE);
     }
 
     @Override

@@ -43,18 +43,14 @@ public class ApiClient {
         okHttpClient = httpClient.build();
     }
 
-    public static Retrofit getOpenAIClient() {
-        OkHttpClient.Builder httpClient = new OkHttpClient.Builder();
-        httpClient.connectTimeout(60, TimeUnit.SECONDS);
-        httpClient.readTimeout(60, TimeUnit.SECONDS);
-
-        HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
-        httpClient.addInterceptor(logging);
-
+    public static Retrofit getGeminiClient() {
+        OkHttpClient client = new OkHttpClient.Builder()
+                .connectTimeout(60, TimeUnit.SECONDS)
+                .readTimeout(60, TimeUnit.SECONDS)
+                .build();
         return new Retrofit.Builder()
-                .baseUrl("https://api.openai.com/")
-                .client(httpClient.build())
+                .baseUrl("https://generativelanguage.googleapis.com/")
+                .client(client)
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();
     }

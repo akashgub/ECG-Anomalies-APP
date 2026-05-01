@@ -13,6 +13,8 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.example.ecganomalies.data.local.AppDatabase;
 import com.example.ecganomalies.data.local.entity.UserEntity;
+import com.google.firebase.firestore.SetOptions;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -102,5 +104,22 @@ public class AuthRepository {
 
     public void logout() {
         firebaseAuth.signOut();
+    }
+
+    public void updateUserProfile(UserEntity user) {
+        // Update Firestore
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("phone", user.getPhoneNumber());
+        updates.put("age", user.getAge());
+        updates.put("gender", user.getGender());
+        updates.put("bloodGroup", user.getBloodGroup());
+        updates.put("bloodPressure", user.getBloodPressure());
+        updates.put("allergies", user.getAllergies());
+        updates.put("conditions", user.getConditions());
+        updates.put("diabetesFlag", user.isDiabetesFlag());
+        firestore.collection("users").document(user.getUid()).set(updates, SetOptions.merge());
+
+        // Update local Room database
+        new Thread(() -> appDatabase.userDao().updateUser(user)).start();
     }
 }

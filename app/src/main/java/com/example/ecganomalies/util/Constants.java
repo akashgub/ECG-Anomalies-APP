@@ -7,7 +7,7 @@ public class Constants {
 
     // API Configuration
     public static final String BASE_URL = "https://api.ecganalyzer.com/";
-    public static final String OPENAI_API_KEY = "YOUR_OPENAI_API_KEY";
+    public static final String GEMINI_API_KEY = "AIzaSyDMn0YnRexcSTmQp8Mu_ZI7Jr8oVz_PaaA";
 
     // Network Timeout
     public static final int CONNECT_TIMEOUT = 30;

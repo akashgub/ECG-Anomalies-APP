@@ -42,7 +42,7 @@
                 android:textSize="14sp" />
         </LinearLayout>
 
-        <!-- Info Card -->
+        <!-- Personal Info Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -81,7 +81,8 @@
                     <ImageView
                         android:layout_width="24dp"
                         android:layout_height="24dp"
-                        android:src="@drawable/ic_phone" />
+                        android:src="@drawable/ic_phone"
+                        app:tint="@color/white" />
 
                     <TextView
                         android:id="@+id/tvPhone"
@@ -103,7 +104,8 @@
                     <ImageView
                         android:layout_width="24dp"
                         android:layout_height="24dp"
-                        android:src="@drawable/ic_calendar" />
+                        android:src="@drawable/ic_calendar"
+                        app:tint="@color/white" />
 
                     <TextView
                         android:id="@+id/tvMemberSince"
@@ -117,6 +119,211 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Medical Profile Card (Expandable) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMedicalProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="@color/glass_background"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="@color/white_transparent"
+            app:strokeWidth="0.5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Clickable Header -->
+                <LinearLayout
+                    android:id="@+id/headerMedicalProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Medical Profile"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/ivExpandMedicalProfile"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_expand_more"
+                        app:tint="@color/white" />
+                </LinearLayout>
+
+                <!-- Content (Hidden by default) -->
+                <LinearLayout
+                    android:id="@+id/contentMedicalProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingBottom="16dp"
+                    android:visibility="gone">
+
+                    <!-- Phone -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Phone (11 digits)"
+                        app:boxStrokeColor="@color/white"
+                        app:hintTextColor="@color/white_transparent"
+                        app:startIconDrawable="@drawable/ic_phone">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPhone"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="phone"
+                            android:maxLength="11"
+                            android:textColor="@color/white"
+                            android:textColorHint="@color/white_transparent" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Age -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Age"
+                        app:boxStrokeColor="@color/white"
+                        app:hintTextColor="@color/white_transparent">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAge"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:textColor="@color/white"
+                            android:textColorHint="@color/white_transparent" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Gender Spinner -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Gender"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <Spinner
+                        android:id="@+id/spinnerGender"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:backgroundTint="@color/white"
+                        android:popupBackground="@color/dark_teal"
+                        android:textColor="@color/white" />
+
+                    <!-- Blood Group Spinner -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Blood Group"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <Spinner
+                        android:id="@+id/spinnerBloodGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:backgroundTint="@color/white"
+                        android:popupBackground="@color/dark_teal"
+                        android:textColor="@color/white" />
+
+                    <!-- Blood Pressure -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Blood Pressure (e.g., 120/80)"
+                        app:boxStrokeColor="@color/white"
+                        app:hintTextColor="@color/white_transparent">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etBloodPressure"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/white"
+                            android:textColorHint="@color/white_transparent" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Allergies -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Allergies (if any)"
+                        app:boxStrokeColor="@color/white"
+                        app:hintTextColor="@color/white_transparent">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAllergies"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/white"
+                            android:textColorHint="@color/white_transparent" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Chronic Conditions -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Chronic Conditions"
+                        app:boxStrokeColor="@color/white"
+                        app:hintTextColor="@color/white_transparent">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etConditions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/white"
+                            android:textColorHint="@color/white_transparent" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Diabetes Checkbox -->
+                    <CheckBox
+                        android:id="@+id/cbDiabetes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Diabetes"
+                        android:textColor="@color/white" />
+
+                    <!-- Save Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSaveMedical"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="16dp"
+                        android:backgroundTint="@color/teal_500"
+                        android:text="Save Medical Profile"
+                        android:textAllCaps="false"
+                        app:cornerRadius="28dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Account Actions Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -126,6 +333,7 @@
             app:cardCornerRadius="16dp"
             app:strokeColor="@color/white_transparent"
             app:strokeWidth="0.5dp">
+
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -142,6 +350,17 @@
                     android:textStyle="bold" />
 
                 <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnDownloadReport"
+                    style="@style/Widget.AppCompat.Button.Borderless"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="start|center_vertical"
+                    android:text="Download Latest Report"
+                    android:textColor="@color/white"
+                    android:textSize="15sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnEditProfile"
                     style="@style/Widget.AppCompat.Button.Borderless"
                     android:layout_width="match_parent"
@@ -149,6 +368,16 @@
                     android:layout_marginTop="8dp"
                     android:gravity="start|center_vertical"
                     android:text="Edit Profile"
+                    android:textColor="@color/white"
+                    android:textSize="15sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnLanguage"
+                    style="@style/Widget.AppCompat.Button.Borderless"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start|center_vertical"
+                    android:text="Language: English"
                     android:textColor="@color/white"
                     android:textSize="15sp" />
 

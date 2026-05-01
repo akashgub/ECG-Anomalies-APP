@@ -11,14 +11,7 @@ import com.example.ecganomalies.data.local.entity.UserEntity;
 import com.example.ecganomalies.data.local.entity.ECGAnalysisEntity;
 import com.example.ecganomalies.data.local.Converters;
 
-@Database(
-        entities = {
-                UserEntity.class,
-                ECGAnalysisEntity.class
-        },
-        version = 1,
-        exportSchema = false
-)
+@Database(entities = {UserEntity.class, ECGAnalysisEntity.class}, version = 2, exportSchema = false)
 @TypeConverters({Converters.class})
 public abstract class AppDatabase extends RoomDatabase {
 

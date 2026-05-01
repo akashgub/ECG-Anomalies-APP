@@ -1,12 +1,9 @@
 package com.example.ecganomalies.model;
 
-// ECGAnalysisResult.java
-
-
 import com.google.gson.annotations.SerializedName;
+import java.io.Serializable;
 
-public class ECGAnalysisResult {
-
+public class ECGAnalysisResult implements Serializable {
     @SerializedName("status")
     private String status;
 
@@ -28,7 +25,7 @@ public class ECGAnalysisResult {
     @SerializedName("error")
     private String error;
 
-    // Getters and Setters
+    // Getters and setters (keep your existing ones)
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
 

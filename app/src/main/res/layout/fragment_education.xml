@@ -29,7 +29,16 @@
             android:textColor="@color/white_transparent"
             android:textSize="14sp" />
 
-        <!-- Expandable Cards -->
+        <!-- RecyclerView for adapter-based content -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+
+        <!-- Expandable Cards (keep if you still want them) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardPWave"
             android:layout_width="match_parent"
@@ -46,7 +55,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <!-- Header -->
                 <LinearLayout
                     android:id="@+id/headerPWave"
                     android:layout_width="match_parent"
@@ -72,7 +80,6 @@
                         app:tint="@color/white" />
                 </LinearLayout>
 
-                <!-- Content (Hidden) -->
                 <LinearLayout
                     android:id="@+id/contentPWave"
                     android:layout_width="match_parent"
@@ -169,7 +176,6 @@
                     android:paddingBottom="16dp"
                     android:visibility="gone">
 
-                    <!-- Similar content -->
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="150dp"
@@ -204,7 +210,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- T-Wave Card (similar pattern) -->
+        <!-- T-Wave Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardTWave"
             android:layout_width="match_parent"

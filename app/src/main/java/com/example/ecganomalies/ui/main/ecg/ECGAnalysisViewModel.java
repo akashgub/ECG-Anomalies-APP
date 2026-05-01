@@ -1,7 +1,5 @@
 package com.example.ecganomalies.ui.main.ecg;
 
-// ECGAnalysisViewModel.java
-
 import android.app.Application;
 import android.net.Uri;
 import androidx.annotation.NonNull;
@@ -32,14 +30,11 @@ public class ECGAnalysisViewModel extends AndroidViewModel {
             errorMessage.setValue("No image selected");
             return;
         }
-
         if (!NetworkUtils.isNetworkAvailable()) {
             errorMessage.setValue("No internet connection. Please check your network.");
             return;
         }
-
         isLoading.setValue(true);
-
         ecgAnalysisRepository.analyzeECGImage(imageUri, userUid, new ECGAnalysisRepository.AnalysisCallback() {
             @Override
             public void onSuccess(ECGAnalysisResult result) {
@@ -58,6 +53,12 @@ public class ECGAnalysisViewModel extends AndroidViewModel {
 
     public LiveData<List<ECGAnalysisEntity>> getAnalysisHistory(String userUid) {
         return ecgAnalysisRepository.getAnalysisHistory(userUid);
+    }
+
+    // Explicit refresh method – Room LiveData updates automatically, but this keeps the fragment call safe.
+    public void refreshHistory(String userUid) {
+        // Re-observe is not needed; the LiveData from getAnalysisHistory already emits updates.
+        // This method is intentionally left blank.
     }
 
     public LiveData<ECGAnalysisResult> getAnalysisResult() { return analysisResult; }
